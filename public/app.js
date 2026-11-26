@@ -263,21 +263,47 @@ function setupPericopeFormListener() {
 // ============================================
 // 🚀 ÉCOUTEUR D'ÉVÉNEMENT SUR L'ACTION UNIQUE
 // ============================================
+const pastoralWrapper = document.getElementById('pastoralSituationWrapper');
+const pastoralSelect = document.getElementById('pastoralSituationSelect');
 
 if (btnSubmitAction && actionSelect) {
+    // 1. Afficher/Masquer le sélecteur de situation selon l'action choisie
+    actionSelect.addEventListener('change', () => {
+        if (actionSelect.value === 'consoler') {
+            pastoralWrapper.classList.remove('hidden');
+            bibleTextInput.placeholder = "Ajoutez des détails sur la situation (ex: père de famille décédé subitement, besoin de réconfort pour les enfants)...";
+        } else {
+            pastoralWrapper.classList.add('hidden');
+            bibleTextInput.placeholder = "Exemple : Matthieu 5:9 ou collez ici votre texte biblique complet...";
+        }
+    });
+
     btnSubmitAction.addEventListener('click', async () => {
+        const selectedAction = actionSelect.value;
         const textValue = bibleTextInput.value.trim();
         console.log("Le contenu à executer est:", textValue, "et le btnSubmitAction listener est entendu");
 
-        // 1. Validation de la saisie de texte
-        if (!textValue) {
+        // Si on est en mode "Cure d'âme", on combine la liste déroulante et le texte libre
+        if (selectedAction === 'consoler') {
+            const chosenSituation = pastoralSelect.value;
+
+            if (!chosenSituation && !textValue) {
+                alert("Veuillez sélectionner une situation dans la liste ou décrire le contexte de la personne.");
+                pastoralSelect.focus();
+                return;
+            }
+
+            // Construction d'une description complète pour l'IA
+            textValue = chosenSituation
+                ? `Situation : ${chosenSituation}. ${textValue ? 'Détails supplémentaires : ' + textValue : ''}`
+                : textValue;
+        } else if (!textValue) {
             alert("Veuillez introduire un texte biblique avant de lancer l'action.");
             bibleTextInput.focus();
             return;
         }
 
-        // 2. Récupération de l'action choisie dans la liste déroulante
-        const selectedAction = actionSelect.value;
+        // ... La suite de votre appel fetch(API_URL) reste identique !
 
         // 3. Configuration dynamique de la route selon la valeur exacte du select
         let API_URL = "";
@@ -370,14 +396,14 @@ if (btnSubmitAction && actionSelect) {
                 }
                 else if (selectedAction === "arranger" && data.bibleData) {
                     const bData = data.bibleData;
-            
+
                     // 1. Injection du gabarit HTML propre
                     const outputZone = document.getElementById("dynamicInterlinearOutput");
                     if (outputZone) outputZone.innerHTML = getInterlinearResultTemplate();
-            
+
                     const arrangementBlock = document.getElementById('arrangementBlock');
                     const fluidInteractiveText = document.getElementById("fluidInteractiveText");
-            
+
                     // 2. Remplissage des versions secondaires (Malgache, Darby, Anglais)
                     let htmlMg = "", htmlDb = "", htmlKjv = "", htmlEsv = "";
                     bData.versets.forEach(v => {
@@ -386,12 +412,12 @@ if (btnSubmitAction && actionSelect) {
                         htmlKjv += `<span class="text-amber-600 font-bold mr-1">${v.numero_verset}</span>${v.texte_kjv} `;
                         htmlEsv += `<span class="text-indigo-600 font-bold mr-1">${v.numero_verset}</span>${v.texte_esv} `;
                     });
-            
+
                     if (document.getElementById("panel_mg")) document.getElementById("panel_mg").innerHTML = htmlMg;
                     if (document.getElementById("panel_db")) document.getElementById("panel_db").innerHTML = htmlDb;
                     if (document.getElementById("ver_kjv")) document.getElementById("ver_kjv").innerHTML = htmlKjv;
                     if (document.getElementById("ver_esv")) document.getElementById("ver_esv").innerHTML = htmlEsv;
-            
+
                     // Configuration des onglets de versions
                     const tabs = { mg: document.getElementById('tab_mg'), db: document.getElementById('tab_db'), en: document.getElementById('tab_en') };
                     const panels = { mg: document.getElementById('panel_mg'), db: document.getElementById('panel_db'), en: document.getElementById('panel_en') };
@@ -404,35 +430,35 @@ if (btnSubmitAction && actionSelect) {
                             });
                         }
                     });
-            
+
                     // 3. ✅ DESIGN INTERLINÉAIRE VERTICAL INNOVANT (SANS SOURIS QUI COUPE)
                     if (fluidInteractiveText && bData.versets) {
                         fluidInteractiveText.innerHTML = "";
-            
+
                         bData.versets.forEach((verset) => {
                             // Création de la ligne complète pour le verset courant
                             const versetRow = document.createElement("div");
                             versetRow.className = "flex flex-wrap gap-x-3 gap-y-5 items-end pb-4 border-b border-slate-200/60 last:border-b-0 last:pb-0";
-            
+
                             // Indicateur visuel du numéro de verset en début de paragraphe
                             const vNumBox = document.createElement("div");
                             vNumBox.className = "self-center bg-blue-600 text-white font-extrabold text-xs px-2.5 py-1.5 rounded-xl shadow-sm select-none font-sans mr-1";
                             vNumBox.textContent = `V. ${verset.numero_verset}`;
                             versetRow.appendChild(vNumBox);
-            
+
                             // On extrait et trie le tableau interlinéaire mot par mot
                             const mots = verset.mots_interlineaires || verset.mots_louis_segond || [];
-                            
+
                             mots.forEach((item) => {
                                 // Création d'un bloc cellule vertical unifié (Paire Français + Langue Originale)
                                 const blockMot = document.createElement("div");
                                 blockMot.className = "flex flex-col items-center justify-end p-1.5 hover:bg-blue-50/80 rounded-xl border border-transparent hover:border-blue-200/50 transition cursor-pointer select-none group min-w-[45px]";
-            
+
                                 // Ligne supérieure : Le mot en français (Louis Segond)
                                 const textFr = document.createElement("span");
                                 textFr.className = "text-xs font-semibold text-slate-500 group-hover:text-blue-700 transition tracking-wide text-center";
                                 textFr.textContent = item.mot_francais || item.mot_francais;
-            
+
                                 // Ligne inférieure : Nouvelle ligne affichant le mot original + sa racine Strong
                                 const textOrig = document.createElement("span");
                                 textOrig.className = "text-base font-serif font-bold text-slate-900 group-hover:text-blue-900 transition mt-0.5 text-center flex flex-col items-center";
@@ -440,18 +466,18 @@ if (btnSubmitAction && actionSelect) {
                                     <span>${item.mot_original || item.mot_original}</span>
                                     <span class="text-[9px] font-sans font-normal text-slate-400 normal-case tracking-tighter mt-px">${item.lemme_strong || item.lemme_strong || ""}</span>
                                 `;
-            
+
                                 blockMot.appendChild(textFr);
                                 blockMot.appendChild(textOrig);
-            
+
                                 // ⚡ CLIC LOGIQUE INTERACTIF : Remplit instantanément l'analyse grammaticale dans la colonne de droite
                                 blockMot.addEventListener("click", () => {
                                     // Nettoie les colorations des autres blocs
                                     fluidInteractiveText.querySelectorAll(".flex-col").forEach(b => b.className = "flex flex-col items-center justify-end p-1.5 hover:bg-blue-50/80 rounded-xl border border-transparent hover:border-blue-200/50 transition cursor-pointer select-none group min-w-[45px]");
-                                    
+
                                     // Met en valeur le bloc sélectionné de façon élégante
                                     blockMot.className = "flex flex-col items-center justify-end p-1.5 bg-blue-100 border border-blue-300 rounded-xl shadow-inner select-none group min-w-[45px]";
-            
+
                                     const panel = document.getElementById("syntaxDetailsPanel");
                                     if (panel) {
                                         panel.className = "space-y-4 flex-1 text-left not-italic text-sm text-slate-200 overflow-y-auto max-h-[60vh] pr-1 silverware-scroll animate-fadeIn";
@@ -476,14 +502,14 @@ if (btnSubmitAction && actionSelect) {
                                         `;
                                     }
                                 });
-            
+
                                 versetRow.appendChild(blockMot);
                             });
-            
+
                             fluidInteractiveText.appendChild(versetRow);
                         });
                     }
-            
+
                     if (arrangementBlock) arrangementBlock.classList.remove('hidden');
                     if (resultSection) {
                         resultSection.classList.remove('hidden');

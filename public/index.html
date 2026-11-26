@@ -48,22 +48,22 @@
                         🍃 Gérer les Ohabolana
                     </button>
                 </div>
-    
+
             </div>
         </div>
     </header>
 
     <main class="max-w-7xl mx-auto px-4 md:px-6 py-10">
-    
+
         <!-- CONTENEUR D'INJECTION DU FORMULAIRE D'AJOUT -->
         <!-- Placez ce bloc juste au-dessus de la balise <main> ou avant votre formulaire existant -->
         <section id="adminBlock" class="hidden max-w-7xl mx-auto px-4 md:px-6 mb-8">
             <div id="formContainer"></div>
         </section>
-    
+
         <!-- FORMULAIRE -->
         <section id="mainFormSection" class="bg-white rounded-2xl shadow-lg p-8 mb-8 flex flex-col gap-6">
-    
+
             <!-- En-tête -->
             <div>
                 <h2 class="text-2xl font-bold text-slate-900 mb-1">
@@ -73,7 +73,7 @@
                     Sélectionnez une action après avoir collé votre texte.
                 </p>
             </div>
-    
+
             <!-- Zone de saisie -->
             <div class="flex flex-col gap-2">
                 <label for="bibleText" class="text-sm font-semibold text-slate-700">
@@ -83,10 +83,10 @@
                     class="w-full border border-slate-300 rounded-xl p-4 focus:ring-4 focus:ring-blue-100 focus:border-blue-500 outline-none transition resize-y"
                     placeholder="Exemple : Matthieu 5:9 ou collez ici votre texte biblique complet..."></textarea>
             </div>
-    
+
             <!-- Actions / Liste déroulante et Bouton Unique -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-    
+
                 <!-- Liste déroulante -->
                 <div class="flex-1 flex flex-col gap-2">
                     <label for="actionSelect" class="text-sm font-semibold text-slate-700">
@@ -100,7 +100,7 @@
                         <option value="arranger">✨ Arranger le texte (Agencement)</option>
                     </select>
                 </div>
-    
+
                 <!-- Bouton de validation unique -->
                 <div class="flex flex-col justify-end pt-7">
                     <button id="btnSubmitAction"
@@ -111,23 +111,85 @@
                         </div>
                     </button>
                 </div>
-    
+
             </div>
-    
+
+            <!-- Sous-menu spécifique à la Cure d'âme (caché par défaut) -->
+            <div id="pastoralSituationWrapper" class="hidden flex-1 flex flex-col gap-2">
+                <label for="pastoralSituationSelect" class="text-sm font-semibold text-amber-800">
+                    🕊️ Situation vécue (Fampaherezana)
+                </label>
+                <select id="pastoralSituationSelect"
+                    class="w-full border border-amber-300 rounded-xl p-3.5 bg-amber-50/40 focus:ring-4 focus:ring-amber-100 focus:border-amber-500 outline-none transition cursor-pointer text-slate-800 font-medium">
+                    <option value="">-- Sélectionnez une situation ou décrivez-la ci-dessous --</option>
+
+                    <optgroup label="💔 Épreuves, Deuil & Maladie (Fahoriana)">
+                        <option value="Deuil et perte d'un proche (Famangiana manjo)">Deuil et perte d'un proche
+                            (Famangiana manjo)</option>
+                        <option value="Maladie grave ou hospitalisation (Marary mafy)">Maladie grave ou hospitalisation
+                            (Marary mafy)</option>
+                        <option value="Vieillesse et solitude (Fahanterana sy irery)">Vieillesse et solitude
+                            (Fahanterana)</option>
+                    </optgroup>
+
+                    <optgroup label="🌧️ Détresse Psychologique & Spirituelle (Ady saina)">
+                        <option value="Découragement et perte d'espoir (Fahakiviana)">Découragement et perte d'espoir
+                            (Fahakiviana)</option>
+                        <option value="Angoisse, peur et insécurité (Tahotra sy tebiteby)">Angoisse, peur et insécurité
+                            (Tahotra sy tebiteby)</option>
+                        <option value="Doute spirituel et crise de foi (Fisalasalan-pinoana)">Doute spirituel et crise
+                            de foi</option>
+                        <option value="Culpabilité et besoin de pardon (Fibebahana)">Culpabilité et recherche de pardon
+                            (Fibebahana)</option>
+                    </optgroup>
+
+                    <optgroup label="🏠 Vie Familiale & Fihavanana">
+                        <option value="Conflits conjugaux ou familiaux (Disadisa an-tokantrano)">Conflits conjugaux ou
+                            familiaux</option>
+                        <option value="Rupture du Fihavanana et réconciliation">Rupture du Fihavanana et réconciliation
+                        </option>
+                        <option value="Difficultés dans l'éducation des enfants">Difficultés dans l'éducation des
+                            enfants</option>
+                        <option value="Attente d'un enfant / Stérilité (Fiandrasana zaza)">Attente d'un enfant /
+                            Stérilité</option>
+                    </optgroup>
+
+                    <optgroup label="💼 Travail & Vie Matérielle (Fivelomana)">
+                        <option value="Chômage, précarité et difficultés financières (Fahasahiranana)">Chômage et
+                            précarité financière</option>
+                        <option value="Échec scolaire ou professionnel (Tsy fahombiazana)">Échec scolaire (examens) ou
+                            professionnel</option>
+                    </optgroup>
+
+                    <optgroup label="🎉 Actions de Grâce & Étapes de Vie (Fisaorana)">
+                        <option value="Action de grâce et reconnaissance (Fisaorana an'Andriamanitra)">Action de grâce
+                            générale (Fisaorana)</option>
+                        <option value="Mariage et fiançailles (Fanambadiana / Vodiondry)">Mariage et fiançailles
+                            (Fanambadiana)</option>
+                        <option value="Naissance et baptême (Fahaterahana / Batisa)">Naissance et baptême (Fahaterahana)
+                        </option>
+                        <option value="Inauguration de maison ou nouveau projet (Fitokanana trano)">Inauguration de
+                            maison / Nouveau projet</option>
+                        <option value="Réussite aux examens ou promotion (Fahombiazana)">Réussite aux examens ou
+                            promotion</option>
+                    </optgroup>
+                </select>
+            </div>
+
         </section>
-    
+
         <!-- CONTENEUR GLOBAL DES RÉSULTATS -->
         <section id="resultSection" class="hidden space-y-8">
-        
+
             <!-- Mettez cette balise d'accueil à la place des anciennes lignes dans index.html -->
             <div id="dynamicInterlinearOutput"></div>
-            
+
             <!-- INTERFACE ACTION = "PREDIRE" (UNIQUEMENT DU SERMON HTML HÉRITÉ DE PREACHER.JS) -->
             <div id="sermonBlock" class="hidden bg-white rounded-2xl p-8 shadow-md border border-indigo-100">
                 <h3 class="text-2xl font-bold text-indigo-900 mb-6 flex items-center gap-2 border-b pb-3">
                     ⛪ Structure de la Prédication Contextuelle
                 </h3>
-        
+
                 <!-- Laissez ce conteneur totalement vide. data.html va s'injecter ici avec son propre design complet -->
                 <div id="sermonContainer" class="prose max-w-none text-slate-800"></div>
                 <!-- 🇲🇬 ZONE OPTIONNELLE : Pour afficher les Ohabolana liés au sermon -->
@@ -138,7 +200,7 @@
                     </div>
                 </div>
             </div>
-        
+
             <!-- INTERFACE ACTION = "ANALYSER" (ANALYSE CLASSIQUE COMPLÈTE) -->
             <div id="analyserInterfaceBlock" class="hidden space-y-8">
                 <!-- RAPPORT -->
@@ -156,7 +218,7 @@
                         </div>
                     </div>
                 </div>
-        
+
                 <!-- 3 BLOCS EN GRILLE -->
                 <div class="grid lg:grid-cols-3 gap-6">
                     <!-- EXÉGÈSE -->
@@ -164,20 +226,21 @@
                         <h3 class="text-xl font-bold text-blue-800 mb-4">🔍 Étude Lexicale</h3>
                         <div id="exegeseContainer" class="space-y-4 text-sm"></div>
                     </div>
-        
+
                     <!-- THÉOLOGIE -->
                     <div id="theologie" class="bg-white rounded-2xl p-6 shadow-md card-hover">
                         <h3 class="text-xl font-bold text-emerald-800 mb-4">⚖️ Clés Théologiques</h3>
                         <ul id="theologieContainer" class="list-disc list-inside space-y-2 text-sm"></ul>
                     </div>
-        
+
                     <!-- CONTEXTE MALAGASY -->
-                    <div id="contexte" class="bg-orange-50 rounded-2xl p-6 shadow-md border border-orange-100 card-hover">
+                    <div id="contexte"
+                        class="bg-orange-50 rounded-2xl p-6 shadow-md border border-orange-100 card-hover">
                         <h3 class="text-xl font-bold text-orange-800 mb-4">🇲🇬 Ohabolana & Contextualisation</h3>
                         <div id="proverbesContainer" class="space-y-4 text-sm"></div>
                     </div>
                 </div>
-        
+
                 <!-- PORTÉE CANONIQUE -->
                 <div class="grid md:grid-cols-2 gap-6">
                     <div class="bg-blue-50 rounded-2xl p-6 border border-blue-100 shadow-sm card-hover">
@@ -197,15 +260,16 @@
                     <p id="lutherConfession" class="text-sm text-gray-700"></p>
                 </div>
             </div>
-        
+
         </section>
-    
+
         </div>
-    
+
         </section>
-    
+
     </main>
     <script type="module" src="app.js"></script>
     <script src="fonctions.js"></script>
 </body>
+
 </html>
