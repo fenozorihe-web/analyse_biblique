@@ -102,6 +102,78 @@
                     </select>
                 </div>
 
+                <!-- Sous-menu spécifique à la Cure d'âme (caché par défaut) -->
+                <div id="pastoralSituationWrapper" class="hidden flex-1 flex flex-col gap-2">
+                    <label for="pastoralSituationSelect" class="text-sm font-semibold text-amber-800">
+                        🕊️ Situation vécue (Fampaherezana)
+                    </label>
+                    <select id="pastoralSituationSelect"
+                        class="w-full border border-amber-300 rounded-xl p-3.5 bg-amber-50/40 focus:ring-4 focus:ring-amber-100 focus:border-amber-500 outline-none transition cursor-pointer text-slate-800 font-medium">
+                        <option value="">-- Sélectionnez une situation ou décrivez-la ci-dessous --</option>
+
+                        <optgroup label="💔 Épreuves, Deuil & Maladie (Fahoriana)">
+                            <option value="Deuil et perte d'un proche (Famangiana manjo)">Deuil et perte d'un proche
+                                (Famangiana manjo)</option>
+                            <option value="Maladie grave ou hospitalisation (Marary mafy)">Maladie grave ou
+                                hospitalisation
+                                (Marary mafy)</option>
+                            <option value="Vieillesse et solitude (Fahanterana sy irery)">Vieillesse et solitude
+                                (Fahanterana)</option>
+                        </optgroup>
+
+                        <optgroup label="🌧️ Détresse Psychologique & Spirituelle (Ady saina)">
+                            <option value="Découragement et perte d'espoir (Fahakiviana)">Découragement et perte
+                                d'espoir
+                                (Fahakiviana)</option>
+                            <option value="Angoisse, peur et insécurité (Tahotra sy tebiteby)">Angoisse, peur et
+                                insécurité
+                                (Tahotra sy tebiteby)</option>
+                            <option value="Doute spirituel et crise de foi (Fisalasalan-pinoana)">Doute spirituel et
+                                crise
+                                de foi</option>
+                            <option value="Culpabilité et besoin de pardon (Fibebahana)">Culpabilité et recherche de
+                                pardon
+                                (Fibebahana)</option>
+                        </optgroup>
+
+                        <optgroup label="🏠 Vie Familiale & Fihavanana">
+                            <option value="Conflits conjugaux ou familiaux (Disadisa an-tokantrano)">Conflits conjugaux
+                                ou
+                                familiaux</option>
+                            <option value="Rupture du Fihavanana et réconciliation">Rupture du Fihavanana et
+                                réconciliation
+                            </option>
+                            <option value="Difficultés dans l'éducation des enfants">Difficultés dans l'éducation des
+                                enfants</option>
+                            <option value="Attente d'un enfant / Stérilité (Fiandrasana zaza)">Attente d'un enfant /
+                                Stérilité</option>
+                        </optgroup>
+
+                        <optgroup label="💼 Travail & Vie Matérielle (Fivelomana)">
+                            <option value="Chômage, précarité et difficultés financières (Fahasahiranana)">Chômage et
+                                précarité financière</option>
+                            <option value="Échec scolaire ou professionnel (Tsy fahombiazana)">Échec scolaire (examens)
+                                ou
+                                professionnel</option>
+                        </optgroup>
+
+                        <optgroup label="🎉 Actions de Grâce & Étapes de Vie (Fisaorana)">
+                            <option value="Action de grâce et reconnaissance (Fisaorana an'Andriamanitra)">Action de
+                                grâce
+                                générale (Fisaorana)</option>
+                            <option value="Mariage et fiançailles (Fanambadiana / Vodiondry)">Mariage et fiançailles
+                                (Fanambadiana)</option>
+                            <option value="Naissance et baptême (Fahaterahana / Batisa)">Naissance et baptême
+                                (Fahaterahana)
+                            </option>
+                            <option value="Inauguration de maison ou nouveau projet (Fitokanana trano)">Inauguration de
+                                maison / Nouveau projet</option>
+                            <option value="Réussite aux examens ou promotion (Fahombiazana)">Réussite aux examens ou
+                                promotion</option>
+                        </optgroup>
+                    </select>
+                </div>
+
                 <!-- Bouton de validation unique -->
                 <div class="flex flex-col justify-end pt-7">
                     <button id="btnSubmitAction"
@@ -113,68 +185,6 @@
                     </button>
                 </div>
 
-            </div>
-
-            <!-- Sous-menu spécifique à la Cure d'âme (caché par défaut) -->
-            <div id="pastoralSituationWrapper" class="hidden flex-1 flex flex-col gap-2">
-                <label for="pastoralSituationSelect" class="text-sm font-semibold text-amber-800">
-                    🕊️ Situation vécue (Fampaherezana)
-                </label>
-                <select id="pastoralSituationSelect"
-                    class="w-full border border-amber-300 rounded-xl p-3.5 bg-amber-50/40 focus:ring-4 focus:ring-amber-100 focus:border-amber-500 outline-none transition cursor-pointer text-slate-800 font-medium">
-                    <option value="">-- Sélectionnez une situation ou décrivez-la ci-dessous --</option>
-
-                    <optgroup label="💔 Épreuves, Deuil & Maladie (Fahoriana)">
-                        <option value="Deuil et perte d'un proche (Famangiana manjo)">Deuil et perte d'un proche
-                            (Famangiana manjo)</option>
-                        <option value="Maladie grave ou hospitalisation (Marary mafy)">Maladie grave ou hospitalisation
-                            (Marary mafy)</option>
-                        <option value="Vieillesse et solitude (Fahanterana sy irery)">Vieillesse et solitude
-                            (Fahanterana)</option>
-                    </optgroup>
-
-                    <optgroup label="🌧️ Détresse Psychologique & Spirituelle (Ady saina)">
-                        <option value="Découragement et perte d'espoir (Fahakiviana)">Découragement et perte d'espoir
-                            (Fahakiviana)</option>
-                        <option value="Angoisse, peur et insécurité (Tahotra sy tebiteby)">Angoisse, peur et insécurité
-                            (Tahotra sy tebiteby)</option>
-                        <option value="Doute spirituel et crise de foi (Fisalasalan-pinoana)">Doute spirituel et crise
-                            de foi</option>
-                        <option value="Culpabilité et besoin de pardon (Fibebahana)">Culpabilité et recherche de pardon
-                            (Fibebahana)</option>
-                    </optgroup>
-
-                    <optgroup label="🏠 Vie Familiale & Fihavanana">
-                        <option value="Conflits conjugaux ou familiaux (Disadisa an-tokantrano)">Conflits conjugaux ou
-                            familiaux</option>
-                        <option value="Rupture du Fihavanana et réconciliation">Rupture du Fihavanana et réconciliation
-                        </option>
-                        <option value="Difficultés dans l'éducation des enfants">Difficultés dans l'éducation des
-                            enfants</option>
-                        <option value="Attente d'un enfant / Stérilité (Fiandrasana zaza)">Attente d'un enfant /
-                            Stérilité</option>
-                    </optgroup>
-
-                    <optgroup label="💼 Travail & Vie Matérielle (Fivelomana)">
-                        <option value="Chômage, précarité et difficultés financières (Fahasahiranana)">Chômage et
-                            précarité financière</option>
-                        <option value="Échec scolaire ou professionnel (Tsy fahombiazana)">Échec scolaire (examens) ou
-                            professionnel</option>
-                    </optgroup>
-
-                    <optgroup label="🎉 Actions de Grâce & Étapes de Vie (Fisaorana)">
-                        <option value="Action de grâce et reconnaissance (Fisaorana an'Andriamanitra)">Action de grâce
-                            générale (Fisaorana)</option>
-                        <option value="Mariage et fiançailles (Fanambadiana / Vodiondry)">Mariage et fiançailles
-                            (Fanambadiana)</option>
-                        <option value="Naissance et baptême (Fahaterahana / Batisa)">Naissance et baptême (Fahaterahana)
-                        </option>
-                        <option value="Inauguration de maison ou nouveau projet (Fitokanana trano)">Inauguration de
-                            maison / Nouveau projet</option>
-                        <option value="Réussite aux examens ou promotion (Fahombiazana)">Réussite aux examens ou
-                            promotion</option>
-                    </optgroup>
-                </select>
             </div>
 
         </section>
